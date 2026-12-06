@@ -15,5 +15,16 @@ if grep -ohE '<loc>[^<]*' "$dir"/sitemap.xml "$dir"/*/sitemap.xml | grep -v '<lo
     echo "sitemap URLs outside https://chatrix.one/"
     fail=1
 fi
+# A page with a robots noindex meta must not be in a sitemap: Search
+# Console reports each one as an error ("Submitted URL marked noindex").
+# Exclude it with "sitemap: {disable: true}" in its front matter.
+for url in $(grep -ohE '<loc>https://chatrix\.one/[^<]*' "$dir"/sitemap.xml "$dir"/*/sitemap.xml | sed 's|^<loc>https://chatrix\.one/||'); do
+    page="${dir}/${url}"; [[ -z $url || $url == */ ]] && page="${page}index.html"
+    [[ -s $page ]] || { echo "sitemap URL without a page: /${url}"; fail=1; continue; }
+    if grep -qiE '<meta[^>]*name="?robots"?[^>]*noindex' "$page"; then
+        echo "sitemap lists a noindex page: /${url}"
+        fail=1
+    fi
+done
 [[ $fail == 0 ]] && echo "build looks good"
 exit $fail

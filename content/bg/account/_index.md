@@ -5,6 +5,7 @@ title:       "Управление на профил"
 description: "Смяна на паролата или изтриване на Вашия профил в chatrix.one."
 lede:        "Действия, които можете да предприемете относно съществуващ профил в Chatrix.One:"
 layout:      account
+sitemap:     {disable: true}  # noindex (account.html), so not in the sitemap
 form:        index
 outputs:     [html]
 ---
