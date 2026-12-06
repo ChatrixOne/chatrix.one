@@ -4,7 +4,7 @@
 set -euo pipefail
 dir=${1:-public}
 fail=0
-for f in index.html bg/index.html en/index.html sitemap.xml styles.css app.js theme-init.js; do
+for f in index.html bg/index.html en/index.html sitemap.xml robots.txt styles.css app.js theme-init.js; do
     [[ -s "${dir}/${f}" ]] || { echo "missing: ${f}"; fail=1; }
 done
 if grep -rlE 'livereload|localhost:1313' "$dir"; then
@@ -15,6 +15,9 @@ if grep -ohE '<loc>[^<]*' "$dir"/sitemap.xml "$dir"/*/sitemap.xml | grep -v '<lo
     echo "sitemap URLs outside https://chatrix.one/"
     fail=1
 fi
+# robots.txt names the sitemap (layouts/robots.txt).
+grep -qx 'Sitemap: https://chatrix.one/sitemap.xml' "$dir"/robots.txt 2>/dev/null \
+    || { echo "robots.txt: no line 'Sitemap: https://chatrix.one/sitemap.xml'"; fail=1; }
 # A page with a robots noindex meta must not be in a sitemap: Search
 # Console reports each one as an error ("Submitted URL marked noindex").
 # Exclude it with "sitemap: {disable: true}" in its front matter.
