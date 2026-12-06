@@ -29,5 +29,15 @@ for url in $(grep -ohE '<loc>https://chatrix\.one/[^<]*' "$dir"/sitemap.xml "$di
         fail=1
     fi
 done
+# The join QR codes must use the site's own colours (--accent / --bg in
+# styles.css), so a redrawn QR can't bring back an off-brand green unnoticed.
+# The logo in the middle is an embedded PNG and is not checked here.
+site_colours=$(grep -oiE -- '--(accent|bg):[[:space:]]*#[0-9a-f]{6}' "$dir"/styles.css | grep -oiE '#[0-9a-f]{6}' | tr 'A-F' 'a-f' | sort -u)
+for f in "$dir"/images/chatrix-one-join-*.svg; do
+    [[ -s $f ]] || { echo "missing: join QR images"; fail=1; continue; }
+    for c in $(grep -oiE 'fill="#[0-9a-f]{6}"' "$f" | grep -oiE '#[0-9a-f]{6}' | tr 'A-F' 'a-f' | sort -u); do
+        grep -qx -- "$c" <<<"$site_colours" || { echo "${f#"$dir"/}: colour $c is not an --accent or --bg in styles.css"; fail=1; }
+    done
+done
 [[ $fail == 0 ]] && echo "build looks good"
 exit $fail
