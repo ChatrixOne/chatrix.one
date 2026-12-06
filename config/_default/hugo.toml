@@ -4,6 +4,8 @@ title   = "Chatrix.One"
 defaultContentLanguage         = "en"
 defaultContentLanguageInSubdir = false
 enableMissingTranslationPlaceholders = true
+# robots.txt from layouts/robots.txt (was a hand-made file on the server).
+enableRobotsTXT = true
 
 [languages]
   [languages.en]
