@@ -1,0 +1,26 @@
+{{/* Search engines: who runs the site, as schema.org JSON-LD. Google shows
+     the WebSite name ("Chatrix.One") in results instead of the bare domain,
+     and may show the Organization logo (the light favicon: Google puts it on
+     white). Homepage only, both languages; the site is the root in both.
+     jsonify escapes < > & so nothing can end the script element early. */}}
+{{ $home := (index hugo.Sites 0).Home.Permalink }}
+{{ $ld := dict
+  "@context" "https://schema.org"
+  "@graph" (slice
+    (dict
+      "@type" "WebSite"
+      "@id" (print $home "#website")
+      "url" $home
+      "name" "Chatrix.One"
+      "alternateName" (slice "chatrix.one")
+      "inLanguage" .Lang
+      "publisher" (dict "@id" (print $home "#organization")))
+    (dict
+      "@type" "Organization"
+      "@id" (print $home "#organization")
+      "name" "Chatrix.One"
+      "url" $home
+      "logo" ("favicon-light.svg" | absURL)
+      "sameAs" (slice "https://github.com/ChatrixOne")))
+}}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>

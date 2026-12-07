@@ -12,9 +12,13 @@
 # ═══════════════════════════════════════════════════════════════
 
 title:       "Chatrix.One - Free Private XMPP Chat Server"
-description: "Privacy-friendly XMPP communication. Free, decentralized, encrypted."
+description: "Free encrypted chat and calls on XMPP. Apps for Android, iPhone, Windows, macOS, Linux and the browser. No ads, no trackers, since 2018."
 
 # ── HERO ──────────────────────────────────────────────────────
+# Small first line of the headline: what the service is, in the words
+# people search for. Leave it out to hide it.
+hero_kicker: "Free encrypted messenger on XMPP"
+
 # The three lines of the big headline. Line 2 appears in italic green.
 hero_title_1: "Communication that"
 hero_title_2: "simply"
