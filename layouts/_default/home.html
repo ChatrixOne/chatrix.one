@@ -6,6 +6,7 @@
 <title>{{ .Title }}</title>
 <meta name="description" content="{{ .Params.description }}" />
 {{ partial "share-meta.html" . }}
+{{ partial "structured-data.html" . }}
 <link rel="stylesheet" href="{{ "fonts.css" | relURL }}">
 <link rel="icon" type="image/svg+xml" href="{{ "favicon-light.svg" | relURL }}" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/svg+xml" href="{{ "favicon-dark.svg" | relURL }}" media="(prefers-color-scheme: dark)">
@@ -36,6 +37,7 @@
       </div>
 
       <h1>
+        {{ with .Params.hero_kicker }}<span class="hero-kicker">{{ . }}</span>{{ end }}
         {{ .Params.hero_title_1 }} <em>{{ .Params.hero_title_2 }}</em> <span class="underline">{{ .Params.hero_title_3 }}</span>
       </h1>
 

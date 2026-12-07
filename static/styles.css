@@ -346,6 +346,17 @@
     opacity: 0;
     animation: fadeUp .9s ease .2s forwards;
   }
+  /* The small first line of the H1: what the service is, in the words
+     people search for (the big lines below are the slogan). */
+  .hero h1 .hero-kicker {
+    display: block;
+    font-size: clamp(17px, 1.6vw, 21px);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
   .hero h1 em {
     font-style: italic;
     font-weight: 400;
