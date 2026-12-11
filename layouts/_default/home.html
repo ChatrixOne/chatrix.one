@@ -236,12 +236,17 @@
      Fingerprinted names, so a new render is never served from an old cache.
      preload="none": nothing but the poster loads until the visitor presses play.
      Two cuts of the same edit: 16:9, and upright (9:16) for phones held
-     upright; styles.css shows one of them, initVideo pauses a hidden one. -->
-{{- $vid := resources.Get "video/chatrix-one-intro.mp4" -}}
-{{- $poster := resources.Get "video/chatrix-one-intro.webp" -}}
-{{- $vidP := resources.Get "video/chatrix-one-intro-portrait.mp4" -}}
-{{- $posterP := resources.Get "video/chatrix-one-intro-portrait.webp" -}}
-{{- if not (and $vid $poster $vidP $posterP) }}{{ errorf "home.html: assets/video/chatrix-one-intro[-portrait].mp4 or .webp missing" }}{{ end -}}
+     upright; styles.css shows one of them, initVideo pauses a hidden one.
+     Each language has its own cut: the default language's files have no
+     suffix, another language's end in -<lang> (chatrix-one-intro-bg.mp4).
+     A language without its files stops the build: no English video under
+     another language's text by mistake. -->
+{{- $sfx := cond (eq .Language.Lang hugo.Sites.Default.Language.Lang) "" (printf "-%s" .Language.Lang) -}}
+{{- $vid := resources.Get (printf "video/chatrix-one-intro%s.mp4" $sfx) -}}
+{{- $poster := resources.Get (printf "video/chatrix-one-intro%s.webp" $sfx) -}}
+{{- $vidP := resources.Get (printf "video/chatrix-one-intro-portrait%s.mp4" $sfx) -}}
+{{- $posterP := resources.Get (printf "video/chatrix-one-intro-portrait%s.webp" $sfx) -}}
+{{- if not (and $vid $poster $vidP $posterP) }}{{ errorf "home.html: assets/video/chatrix-one-intro[-portrait]%s.mp4 or .webp missing (language %s)" $sfx .Language.Lang }}{{ end -}}
 {{- $vid = $vid | fingerprint -}}
 {{- $poster = $poster | fingerprint -}}
 {{- $vidP = $vidP | fingerprint -}}
