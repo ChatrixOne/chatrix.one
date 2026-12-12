@@ -121,10 +121,11 @@
         {{/* 2e: the app asks for an avatar: tap it, pick a photo, crop it,
              Publish (the app's PublishProfilePictureActivity; the picker
              is Android's, the crop screen the app's cropper with "Crop").
-             The photo is the drawn Maria from the hero phone. */}}
+             The photo is Maria from the hero phone (a generated photo of a
+             person who does not exist). */}}
         <div class="ps-scene" data-s="avatar">
           <p class="ps-apptop">Publish avatar</p>
-          <span class="ps-avatar-big">M<img class="ps-av-pic" src="{{ "images/hero-maria.svg" | relURL }}" alt="" width="88" height="88"></span>
+          <span class="ps-avatar-big">M<img class="ps-av-pic" src="{{ "images/hero-maria.webp" | relURL }}" alt="" width="88" height="88"></span>
           <p class="ps-small">Tap avatar to select picture from gallery</p>
           <p class="ps-toggle">Show to contacts only<i></i></p>
           <div class="ps-appfoot"><span class="ps-link">Skip</span><span class="ps-btn ps-pill ps-btn-pub"><span class="ps-pub-a">Publish</span><span class="ps-pub-b">Publishing…</span></span></div>
@@ -137,7 +138,7 @@
           <p class="ps-pk-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="ps-pk-tabs"><b>Photos</b><span>Albums</span></span></p>
           <div class="ps-pk-grid">
             <i style="--g:#3d5a80,#98c1d9"></i><i style="--g:#6d597a,#e56b6f"></i><i style="--g:#2a9d8f,#e9c46a"></i>
-            <i style="--g:#264653,#8ab17d"></i><img class="ps-pick-me" src="{{ "images/hero-maria.svg" | relURL }}" alt="" width="70" height="70"><i style="--g:#bc6c25,#fefae0"></i>
+            <i style="--g:#264653,#8ab17d"></i><img class="ps-pick-me" src="{{ "images/hero-maria.webp" | relURL }}" alt="" width="70" height="70"><i style="--g:#bc6c25,#fefae0"></i>
             <i style="--g:#1d3557,#a8dadc"></i><i style="--g:#7f5539,#e6ccb2"></i><i style="--g:#5e548e,#be95c4"></i>
             <i style="--g:#335c67,#e09f3e"></i><i style="--g:#4a4e69,#c9ada7"></i><i style="--g:#2b2d42,#8d99ae"></i>
           </div>
@@ -147,7 +148,7 @@
         {{/* 2e'': the app's crop screen: a square frame over the photo */}}
         <div class="ps-scene ps-crop" data-s="crop">
           <p class="ps-cr-top"><svg class="ps-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><svg class="ps-cr-rot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg><span class="ps-cr-btn">CROP</span></p>
-          <div class="ps-cr-img"><img src="{{ "images/hero-maria.svg" | relURL }}" alt="" width="240" height="240"><span class="ps-cr-frame"><i></i></span></div>
+          <div class="ps-cr-img"><img src="{{ "images/hero-maria.webp" | relURL }}" alt="" width="240" height="240"><span class="ps-cr-frame"><i></i></span></div>
           <span class="ps-tap ps-tap-crop"></span>
         </div>
 
@@ -174,7 +175,7 @@
           <span class="ps-tap ps-tap-zoom"></span>
           <div class="ps-msgs">
             <div class="ps-msg ps-in ps-m1"><img class="ps-bot" src="{{ "images/welcome-bot.png" | relURL }}" alt="" width="32" height="32"><p>Hi maria, welcome to chatrix.one!<br><br>Quick check that you're a person and not a spam bot: reply to this message with the word<br><br>&nbsp;&nbsp;<strong>magnet</strong><br><br>Please send the reply unencrypted: if your app shows a lock or OMEMO for this chat, turn it off here. …</p></div>
-            <div class="ps-msg ps-out ps-m2"><img class="ps-me" src="{{ "images/hero-maria.svg" | relURL }}" alt="" width="28" height="28"><p>Magnet</p></div>
+            <div class="ps-msg ps-out ps-m2"><img class="ps-me" src="{{ "images/hero-maria.webp" | relURL }}" alt="" width="28" height="28"><p>Magnet</p></div>
             <div class="ps-msg ps-in ps-m3"><img class="ps-bot" src="{{ "images/welcome-bot.png" | relURL }}" alt="" width="32" height="32"><p>Thanks, you're verified! Full speed and this server's group chats are now unlocked. Your app will reconnect in a moment to apply that. I'll remove myself from your contacts now. Enjoy!</p></div>
             <p class="ps-typing"><i></i><i></i><i></i></p>
           </div>
