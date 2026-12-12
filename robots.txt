@@ -1,0 +1,3 @@
+User-agent: *
+
+Sitemap: https://chatrix.one/sitemap.xml
