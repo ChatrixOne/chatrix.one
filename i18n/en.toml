@@ -34,7 +34,7 @@ other = "Join"
 other = "Service operational ·"
 
 [hero_lede]
-other = "A free, privacy-friendly way to talk with the people who matter. End-to-end encrypted, decentralized by design. No telemetry, no ads, no compromises. Register without giving up your identity."
+other = "A free, privacy-friendly way to talk with the people who matter. End-to-end encrypted, and open the way email works: message and call people on other XMPP servers. No telemetry, no ads, no compromises. Register without giving up your identity."
 
 [hero_cta1]
 other = "Create an account"
@@ -112,7 +112,7 @@ other = "Join free"
 other = "Answer the welcome bot"
 
 [step3_body]
-other = "welcome@chatrix.one sends you one word. Reply with it within 24 hours to unlock file sharing and group chats."
+other = "welcome@chatrix.one sends you one word. Reply with it within 24 hours to unlock file sharing and group chats. This protects the service from automated spam accounts."
 
 [ps_prev]
 other = "Previous screen"
