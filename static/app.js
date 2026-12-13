@@ -790,10 +790,14 @@ function stopRingTone() {
         play: function (t) { tap('.ps-tap-av', '.ps-avatar-big', t + 1000); return t + 1350; } },
       { step: 2, set: function () { show('picker'); },
         play: function (t) { tap('.ps-tap-pick', '.ps-pick-me', t + 1000); return t + 1350; } },
-      { step: 2, set: function () { show('crop'); },
+      /* The crop frame opens on the whole photo, is tried smaller, and goes
+         back to the whole photo, which is what gets published */
+      { step: 2, set: function () { scene('crop').classList.remove('adj'); show('crop'); },
         play: function (t) {
-          tap('.ps-tap-crop', '.ps-cr-btn', t + 1700);
-          return t + 2050;
+          at(t + 450, function () { scene('crop').classList.add('adj'); });
+          at(t + 1250, function () { scene('crop').classList.remove('adj'); });
+          tap('.ps-tap-crop', '.ps-cr-btn', t + 2150);
+          return t + 2500;
         } },
       { step: 2, set: function (d) { avatar(true, d); show('avatar'); },
         play: function (t) {
