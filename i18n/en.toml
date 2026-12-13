@@ -34,7 +34,7 @@ other = "Join"
 other = "Service operational ·"
 
 [hero_lede]
-other = "A free, privacy-friendly way to talk with the people who matter. Encrypted by default, decentralized by design. No telemetry, no ads, no compromises. Register without giving up your identity."
+other = "A free, privacy-friendly way to talk with the people who matter. End-to-end encrypted, decentralized by design. No telemetry, no ads, no compromises. Register without giving up your identity."
 
 [hero_cta1]
 other = "Create an account"

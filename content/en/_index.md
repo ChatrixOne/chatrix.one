@@ -45,7 +45,7 @@ features:
     link_key:  "feat_1_link"
   - num:   "02"
     title: "OMEMO encryption"
-    body:  "End-to-end encryption that ensures every message and file stays strictly between participants. Forward secrecy, by default."
+    body:  "End-to-end encryption that keeps every message and file strictly between participants, with forward secrecy. On by default in most recommended apps."
     link_url:  "https://en.wikipedia.org/wiki/OMEMO"
     link_key:  "feat_2_link"
   - num:   "03"
