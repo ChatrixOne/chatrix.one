@@ -1215,7 +1215,11 @@
 .ps-pk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
 .ps-pk-grid > * { display: block; width: 100%; aspect-ratio: 1; height: auto; background: linear-gradient(160deg, var(--g)); transition: transform .15s ease; }
 .ps-pick-me.press { transform: scale(.92); }
-/* The crop screen: a square frame with corner marks and thirds over the photo */
+/* The crop screen: a square frame with corner marks and thirds over the photo.
+   The app's cropper (android-image-cropper 4.7.0, initialCropWindowPaddingRatio
+   left at its default 0) opens on the largest square, which for this square
+   photo is the whole photo, and that is what gets published: the frame stays
+   there, so the crop matches the avatar shown after Publish. */
 .ps-scene.ps-crop { padding: 0; background: #000; }
 .ps-cr-top { display: flex; align-items: center; gap: 14px; margin: 0; padding: 8px 14px; background: #212121; font-size: 12px; font-weight: 500; }
 .ps-cr-top svg { width: 16px; height: 16px; }
@@ -1225,18 +1229,16 @@
 .ps-cr-img { position: relative; margin: auto 0; overflow: hidden; }
 .ps-cr-img img { display: block; width: 100%; height: auto; }
 .ps-cr-frame {
-  position: absolute; left: 12%; top: 6%; width: 80%; aspect-ratio: 1; box-sizing: border-box;
+  position: absolute; inset: 0; box-sizing: border-box;
   border: 1px solid rgba(255,255,255,.9); box-shadow: 0 0 0 999px rgba(0,0,0,.55);
-  transition: left .6s ease, top .6s ease, width .6s ease;
 }
-.ps-crop.adj .ps-cr-frame { left: 18%; top: 4%; width: 68%; }
 .ps-cr-frame::before, .ps-cr-frame::after { /* thirds */
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(90deg, transparent 33%, rgba(255,255,255,.35) 33%, rgba(255,255,255,.35) calc(33% + 1px), transparent calc(33% + 1px), transparent 66%, rgba(255,255,255,.35) 66%, rgba(255,255,255,.35) calc(66% + 1px), transparent calc(66% + 1px));
 }
 .ps-cr-frame::after { transform: rotate(90deg); }
-.ps-cr-frame i { /* the corner marks */
-  position: absolute; inset: -3px;
+.ps-cr-frame i { /* the corner marks, inside: the frame is the photo's edge */
+  position: absolute; inset: 0;
   background:
     linear-gradient(#fff, #fff) left top / 14px 3px, linear-gradient(#fff, #fff) left top / 3px 14px,
     linear-gradient(#fff, #fff) right top / 14px 3px, linear-gradient(#fff, #fff) right top / 3px 14px,

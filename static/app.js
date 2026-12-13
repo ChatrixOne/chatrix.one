@@ -790,9 +790,8 @@ function stopRingTone() {
         play: function (t) { tap('.ps-tap-av', '.ps-avatar-big', t + 1000); return t + 1350; } },
       { step: 2, set: function () { show('picker'); },
         play: function (t) { tap('.ps-tap-pick', '.ps-pick-me', t + 1000); return t + 1350; } },
-      { step: 2, set: function (d) { scene('crop').classList.toggle('adj', d); show('crop'); },
+      { step: 2, set: function () { show('crop'); },
         play: function (t) {
-          at(t + 500, function () { scene('crop').classList.add('adj'); });
           tap('.ps-tap-crop', '.ps-cr-btn', t + 1700);
           return t + 2050;
         } },
