@@ -1357,6 +1357,37 @@
   }
   /* 9 cards: 3×3, then one column (two columns would leave a half row) */
   @media (max-width: 760px) { .downloads-grid { grid-template-columns: 1fr; } }
+  /* One app per device: the picker, a single centred card, the rest folded */
+  .dl-pick { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0 0 22px; }
+  .dl-pick[hidden] { display: none; }
+  .dl-pick-label { margin-right: 4px; font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+  .dl-pick-btn {
+    font: inherit; font-size: 13px; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--bg-card); color: var(--ink-soft);
+    transition: border-color .2s ease, color .2s ease, background .2s ease;
+  }
+  .dl-pick-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .dl-pick-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg-card)); }
+  [data-theme="light"] .dl-pick-btn[aria-pressed="true"] { color: #00755a; }
+  .dl-rec-grid.dl-one { grid-template-columns: minmax(0, 440px); justify-content: center; }
+  .download[hidden] { display: none; }
+  .dl-more { margin-top: 28px; }
+  .dl-more > summary {
+    display: block; width: max-content; max-width: 100%; margin: 0 auto; padding: 9px 18px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--ink-soft); font-size: 14px; cursor: pointer; list-style: none;
+  }
+  .dl-more > summary::-webkit-details-marker { display: none; }
+  .dl-more > summary::after { content: " ▾"; }
+  .dl-more[open] > summary::after { content: " ▴"; }
+  .dl-more > summary:hover { border-color: var(--accent); color: var(--accent); }
+  .dl-more[open] > summary { margin-bottom: 20px; }
+  .dl-more-n { font: 500 11px 'IBM Plex Mono', monospace; opacity: .7; }
+  /* Encryption note on a card: on by default (accent) or one setting away (amber) */
+  .download p.dl-e2e { display: flex; gap: 8px; align-items: flex-start; margin: -8px 0 20px; font-size: 13px; line-height: 1.45; }
+  .dl-e2e svg { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+  .dl-e2e-on svg { color: var(--accent); }
+  .dl-e2e-setup svg { color: #d9a23a; }
+  [data-theme="light"] .dl-e2e-setup svg { color: #a86b00; }
   /* Our own app: its icon, a "test version" tag, the Obtainium button */
   .download-app-icon { width: 28px; height: 28px; border-radius: 7px; }
   .download-badge {

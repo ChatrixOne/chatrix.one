@@ -94,7 +94,7 @@ other = "Без телефонен номер и без имейл. Само и�
 other = "Изберете приложение"
 
 [step1_body]
-other = "Изберете безплатно XMPP приложение за телефон или компютър от списъка по-долу."
+other = "Инсталирайте безплатното приложение, препоръчано за вашето устройство, от списъка по-долу."
 
 [step1_link]
 other = "Виж приложенията"
@@ -218,6 +218,42 @@ other = "Предпочитате да не инсталирате нищо? Н�
 
 [dl_webchat_btn]
 other = "Отвори"
+
+# One app per device (home.html downloads, initDownloadPick) and the
+# encryption note on each card (checked in the apps' source 2026-12-13)
+[dl_for]
+other = "Препоръчано за"
+
+[dl_pick_android]
+other = "Android"
+
+[dl_pick_ios]
+other = "iPhone / iPad"
+
+[dl_pick_windows]
+other = "Windows"
+
+[dl_pick_macos]
+other = "Mac"
+
+[dl_pick_linux]
+other = "Linux"
+
+[dl_pick_other]
+other = "Браузър"
+
+[dl_more]
+other = "Още XMPP приложения"
+
+[dl_e2e_on]
+other = "OMEMO криптирането е включено по подразбиране."
+
+[dl_e2e_gajim]
+other = "Криптирането първоначално е изключено: включете го от Accounts › вашият акаунт › Privacy › Default Encryption."
+
+[dl_e2e_web]
+other = "OMEMO криптирането е включено по подразбиране, когато при вход е отметнато „Това е надеждно устройство“."
+
 
 # ── PRIVACY / KNOW BEFORE YOU GO ─────────────────────────────
 [kb_eyebrow]

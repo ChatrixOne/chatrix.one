@@ -59,10 +59,16 @@ features:
 # ── DOWNLOADS ─────────────────────────────────────────────────
 dl_title: "На всяко устройство"
 
+# for: the device this app is recommended for (one per device: android, ios,
+#      windows, macos, linux, other); cards without it go under "More XMPP apps".
+# e2e: "on" = OMEMO on by default (checked in the app's source 2026-12-13),
+#      "setup" = off until the user turns it on; e2e_key = the note's text.
 downloads:
   - platform: "Android"
     icon:     "Chatrix"
     name:     "Chatrix.One"
+    e2e:      "on"
+    e2e_key:  "dl_e2e_on"
     desc_key: "dl_chatrix"
     badge_key: "dl_test_badge"
     obtainium: true
@@ -71,6 +77,9 @@ downloads:
         url:   "https://github.com/ChatrixOne/Chatrix.One-android/releases/latest"
   - platform: "Android"
     name:     "Conversations"
+    for:      "android"
+    e2e:      "on"
+    e2e_key:  "dl_e2e_on"
     desc_key: "dl_android"
     links:
       - label: "F-Droid"
@@ -79,24 +88,36 @@ downloads:
         url:   "https://play.google.com/store/apps/details?id=eu.siacs.conversations"
   - platform: "iOS"
     name:     "Monal-IM"
+    for:      "ios"
+    e2e:      "on"
+    e2e_key:  "dl_e2e_on"
     desc_key: "dl_ios"
     links:
       - label: "App Store"
         url:   "https://apps.apple.com/us/app/monal-xmpp-chat/id317711500"
   - platform: "Windows"
     name:     "Gajim"
+    for:      "windows"
+    e2e:      "setup"
+    e2e_key:  "dl_e2e_gajim"
     desc_key: "dl_windows"
     links:
       - label: "Изтегли"
         url:   "https://gajim.org/download/"
   - platform: "Linux"
     name:     "Dino"
+    for:      "linux"
+    e2e:      "on"
+    e2e_key:  "dl_e2e_on"
     desc_key: "dl_linux"
     links:
       - label: "Изтегли"
         url:   "https://dino.im/#download"
   - platform: "macOS"
     name:     "Monal"
+    for:      "macos"
+    e2e:      "on"
+    e2e_key:  "dl_e2e_on"
     desc_key: "dl_macos"
     links:
       - label: "App Store"
@@ -117,6 +138,10 @@ downloads:
   - platform: "В браузъра"
     icon:     "Browser"
     name:     "Converse.js"
+    for:      "other"
+    # "on" because our servers set omemo_default: true (xmpp-install 2bcbd4f).
+    e2e:      "on"
+    e2e_key:  "dl_e2e_web"
     desc_key: "dl_webchat_note"
     links:
       - label: "Отвори"

@@ -1159,6 +1159,40 @@ function stopRingTone() {
     else if (copy) copy.hidden = true;
   }
 
+  /* Downloads: one recommended app per device. Shows the card for the
+     visitor's device (a guess from the user agent; a wrong guess only picks
+     another card) and a row of buttons to switch. Without JavaScript the
+     picker stays hidden and all recommended cards show. */
+  function guessDevice() {
+    var ua = navigator.userAgent || '';
+    if (/Android/i.test(ua)) return 'android';
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';  // iPadOS asks for the desktop site
+    if (/Macintosh|Mac OS X/.test(ua)) return 'macos';
+    if (/Windows/.test(ua)) return 'windows';
+    if (/CrOS/.test(ua)) return 'other';
+    if (/Linux|X11/.test(ua)) return 'linux';
+    return 'other';
+  }
+
+  function initDownloadPick() {
+    var pick = document.querySelector('.dl-pick');
+    var grid = document.querySelector('.dl-rec-grid');
+    if (!pick || !grid) return;
+    var btns = pick.querySelectorAll('.dl-pick-btn');
+    var cards = grid.querySelectorAll('.download[data-for]');
+    if (!btns.length || !cards.length) return;
+    function show(dev) {
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.for === dev)); });
+      cards.forEach(function (c) { c.hidden = c.dataset.for !== dev; });
+    }
+    var dev = guessDevice();
+    if (!pick.querySelector('[data-for="' + dev + '"]')) dev = btns[0].dataset.for;
+    btns.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.for); }); });
+    show(dev);
+    grid.classList.add('dl-one');
+    pick.hidden = false;
+  }
+
   /* Video: styles.css shows one of two cuts (16:9 or upright). When the
      phone turns, the playing one may get hidden: pause it, so its sound
      doesn't go on. Asks the layout, so the media query lives only in CSS. */
@@ -1184,6 +1218,7 @@ function stopRingTone() {
     initHeroPhone();
     initPhoneSteps();
     initObtainium();
+    initDownloadPick();
     initVideo();
   }
 
