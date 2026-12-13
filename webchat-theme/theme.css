@@ -1,0 +1,104 @@
+/* Chatrix.One colours and logo for the web chat (Converse.js at /webchat/).
+ *
+ * xmpp-install's nginx block adds this file to the web chat page when it
+ * exists (/var/www/DOMAIN/site/webchat-theme/theme.css). It only recolours
+ * Converse's own themes: "classic" for light mode, "dracula" for dark mode
+ * (ejabberd.yml: theme: "classic", dark_theme: "dracula"). Anything this
+ * file doesn't set, or that a later Converse version renames, keeps the
+ * normal Converse look; chat keeps working either way.
+ * Colours: the website's (static/styles.css :root) and the Android app's
+ * emerald, #00a87a light / #00c896 dark. Checked against Converse 14.0.0.
+ */
+
+/* Light: the website's light palette */
+[data-converse-theme=classic], .conversejs[data-bs-theme=classic],
+converse-bg[data-converse-theme=classic], converse-bg[data-bs-theme=classic] {
+  --blue: #00a87a;
+  --blue-rgb: 0, 168, 122;
+  --dark-blue: #008f68;
+  --light-blue: #00936b;
+  --light-blue-rgb: 0, 147, 107;
+  --lighter-blue: #e3f5ef;
+  --green: #00a87a;
+  --green-rgb: 0, 168, 122;
+  --dark-green: #00936b;
+  --redder-orange: #3d4e63;
+  --gray: #7a8fa8;
+  --foreground-color: #0f1824;
+  --background-color: #f0f4f8;
+  --background-color-rgb: 240, 244, 248;
+  --link-color: #007a58;
+  --link-color-hover: #00936b;
+  --secondary-color-hover: #dbe3ec;
+}
+
+/* Dark: the website's dark palette */
+[data-converse-theme=dracula], .conversejs[data-bs-theme=dracula],
+converse-bg[data-converse-theme=dracula], converse-bg[data-bs-theme=dracula] {
+  --cyan: #00c896;
+  --green: #00c896;
+  --green-rgb: 0, 200, 150;
+  --pink: #00c896;
+  --pink-rgb: 0, 200, 150;
+  --purple: #00a87a;
+  --purple-rgb: 0, 168, 122;
+  --yellow: #7fe3c6;
+  --yellow-rgb: 127, 227, 198;
+  --orange: #8fb4d9;
+  --orange-rgb: 143, 180, 217;
+  --gray: #8892a4;
+  --darkgray: #141c2e;
+  --background-color: #0f1520;
+  --background-color-rgb: 15, 21, 32;
+  --foreground-color: #e2e8f0;
+}
+
+/* Light: Bootstrap's blue checkbox, which "classic" doesn't recolour */
+[data-converse-theme=classic] .form-check-input:checked,
+.conversejs[data-bs-theme=classic] .form-check-input:checked {
+  background-color: var(--blue);
+  border-color: var(--blue);
+}
+
+/* Logo and name as in the website's header: its logo (light and dark
+   files) and "chatrix.one" in IBM Plex Sans SemiBold, both from the site */
+@font-face {
+  font-family: 'Chatrix Plex';
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/IBMPlexSans-SemiBold.woff2) format('woff2');
+}
+converse-logo > svg {
+  display: none;
+}
+converse-logo {
+  aspect-ratio: 1;
+  height: 1.1em;
+  min-width: 1.1em;
+  margin: 0 0.3em 0 0;
+  transform: rotate(-4deg);
+  background: url(/favicon-light.svg) center / contain no-repeat;
+}
+[data-converse-theme=dracula] converse-logo,
+.conversejs[data-bs-theme=dracula] converse-logo {
+  background-image: url(/favicon-dark.svg);
+}
+.brand-name__text,
+.brand-name .byline {
+  display: none;
+}
+.brand-name-wrapper {
+  align-items: center;
+}
+.brand-name {
+  margin-top: 0;
+}
+.brand-name::before {
+  content: "chatrix.one";
+  font-family: 'Chatrix Plex', 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  font-size: 100%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--foreground-color);
+}
