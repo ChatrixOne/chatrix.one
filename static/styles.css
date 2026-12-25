@@ -540,12 +540,11 @@
       radial-gradient(circle at 15% 25%, rgba(0,200,150,.09), rgba(0,200,150,0) 55%),
       radial-gradient(circle at 90% 75%, rgba(0,200,150,.07), rgba(0,200,150,0) 55%);
   }
-  .hp-bg-pic { /* "My own picture": a drawn lake at dusk, dimmed like the app does */
+  .hp-bg-pic { /* "My own picture": a mountain lake, dimmed like the app does */
     position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease;
     background:
       linear-gradient(rgba(10,14,20,.45), rgba(10,14,20,.6)),
-      radial-gradient(ellipse 60% 18% at 70% 58%, rgba(255,190,120,.55), transparent 70%),
-      linear-gradient(180deg, #23305a 0%, #6b4a7a 38%, #d98a6a 55%, #2b3e5c 57%, #18263d 75%, #0e1626 100%);
+      #18263d url(images/hero-lake.webp) center / cover;
   }
   .hp.bg-pic .hp-bg-pic { opacity: 1; }
   .hp-bar {
