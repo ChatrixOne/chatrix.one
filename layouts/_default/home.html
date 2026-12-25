@@ -75,25 +75,26 @@
       <div class="device-bg-shapes"></div>
       {{ partial "hero-phone.html" . }}
 
-      <div class="float-card float-card-1">
+      {{/* The no-break space keeps the dot at the end of the first line when the text wraps */}}
+      <div class="float-slot float-slot-1"><div class="float-card float-card-1">
         <div class="float-icon lock">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
         </div>
         <div>
           <div class="float-card-title">{{ i18n "float_encrypted" }}</div>
-          <div class="float-card-sub">{{ i18n "float_keys" }}</div>
+          <div class="float-card-sub">{{ replace (i18n "float_keys") " · " "\u00a0· " }}</div>
         </div>
-      </div>
+      </div></div>
 
-      <div class="float-card float-card-2">
+      <div class="float-slot float-slot-2"><div class="float-card float-card-2">
         <div class="float-icon shield">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
         <div>
           <div class="float-card-title">{{ i18n "float_notrack" }}</div>
-          <div class="float-card-sub">{{ i18n "float_notrack_sub" }}</div>
+          <div class="float-card-sub">{{ replace (i18n "float_notrack_sub") " · " "\u00a0· " }}</div>
         </div>
-      </div>
+      </div></div>
 
       <!-- SOUND TOGGLE — below the phone mockup -->
       <div class="sound-toggle-wrap">

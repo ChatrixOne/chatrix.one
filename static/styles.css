@@ -753,30 +753,35 @@
 
   /* Floating side cards around the phone */
   .float-card {
-    position: absolute;
+    flex: none;
     background: var(--bg-card);
     border: 1px solid var(--line);
     border-radius: 14px;
     padding: 12px 16px;
     box-shadow: var(--shadow-md);
     font-size: 12px;
-    z-index: 2;
     display: flex;
     align-items: center;
     gap: 10px;
     width: max-content;
   }
-  /* Placed from the phone's centre line, so they only overlap its edge
-     (the phone is 300px wide: about 24px) and never the input bar */
+  /* A slot goes from the phone's centre line to just before the window's
+     edge. Its spacer keeps the card on the phone's edge (the phone is 300px
+     wide: about 24px overlap) and gives way when there is no room, so the
+     card is never cut off, whatever the text or language. */
+  .float-slot {
+    --room: 14px; /* less than .container's side padding (20px, 32px) */
+    position: absolute; z-index: 2; display: flex; pointer-events: none;
+    width: calc(50% + var(--room) + max(0px, (100vw - 1256px) / 2));
+  }
+  .float-slot::before { content: ""; flex: 0 1 126px; }
+  .float-slot-1 { top: 12%; right: 50%; flex-direction: row-reverse; }
+  .float-slot-2 { top: 46%; left: 50%; }
   .float-card-1 {
-    top: 12%;
-    right: calc(50% + 126px);
     transform: rotate(-6deg);
     animation: float 6s ease-in-out infinite;
   }
   .float-card-2 {
-    top: 46%;
-    left: calc(50% + 126px);
     transform: rotate(5deg);
     animation: float 6s ease-in-out infinite 3s;
   }
@@ -803,9 +808,19 @@
   .float-card-title { font-weight: 600; color: var(--ink); }
   .float-card-sub { color: var(--ink-mute); font-family: 'IBM Plex Mono', monospace; font-size: 10px; }
 
-  @media (max-width: 480px) {
-    .float-card { display: none; }
+  /* Less room: the small text goes on two lines, under the title */
+  @media (max-width: 1380px) {
+    .float-card { width: min-content; }
+    .float-card-title { white-space: nowrap; }
+    .float-card-sub { text-wrap: balance; }
   }
+  /* Two columns: the left card may also use the gap next to the text */
+  @media (min-width: 981px) {
+    .float-slot { --room: 24px; }
+    .float-slot-1 { --room: 44px; }
+  }
+  /* No room beside the phone: the cards would hide the messages */
+  @media (max-width: 600px) { .float-slot { display: none; } }
 
   /* =====  SECTIONS  ===== */
   section { position: relative; padding: 100px 0; }
